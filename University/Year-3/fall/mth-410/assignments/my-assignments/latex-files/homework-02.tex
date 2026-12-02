@@ -1,0 +1,51 @@
+\createtitlepage{Homework 2}{October 27, 2026}
+
+Let $X$ be a discrete random variable with outcomes $x \in \mathcal{A}_X = \{a_1, \dots, a_N\}$ and probability distribution $\mathcal{P}_X = (p_1, \dots, p_N)$, where $p_i = P(x = a_i) \ge 0$ and $\sum_{i=1}^N p_i = 1$. Its entropy is
+\[
+H(X) = -\sum_{i=1}^N p_i \log p_i ,
+\]
+with the convention $0 \log 0 = 0$.
+
+\textbf{Goal.} Prove that, among all distributions on $N$ outcomes, the uniform distribution $p_i = 1/N$ has the largest entropy, and that this maximum is $H = \log N$.
+
+\begin{problem}[1 (Stationary point.)]
+  Maximizing $H$ subject to the normalization constraint is a constrained optimization problem. Introduce a Lagrange multiplier $\lambda$ and consider
+  \[%
+    G(p_1, \dots, p_N, \lambda) = -\sum_{i=1}^N p_i \log p_i + \lambda \left( \sum_{i=1}^N p_i - 1 \right)
+  .\]%
+  Set $\pdv{G}/{p_i} = 0$ and $\pdv{G}/{\lambda} = 0$, and show that the only solution is $p_i = 1/N$ for all $i$. Find the value of $\lambda$ and of the entropy at this point.
+\end{problem}
+
+\begin{solution}
+  Computing the derivatives, we have:
+  \begin{align}
+    \pdv{G}{p_i} &= -\log p_i - 1 + \lambda = 0,\label{eq:constraint_1} \\
+    \pdv{G}{\lambda} &= \sum_{i=1}^N p_i - 1 = 0\label{eq:constraint_2}
+  .\end{align}
+  From Equation~\eqref{eq:constraint_1}, we can solve for $p_i$:
+  \[%
+    p_i = e^{\lambda - 1}
+  .\]%
+  Notice that the right-hand side does not depend on $i$, so all the $p_i$ are equal, making the distribution uniform. Using Equation~\eqref{eq:constraint_2}, we can solve for $p_i$ to get:
+  \[%
+    \sum_{i=1}^N p_i = 1 \implies Np_i = 1 \implies p_i = \frac{1}{N}
+  .\]%
+  Substituting $p_i = 1/N$ back into Equation~\eqref{eq:constraint_1}, we can solve for $\lambda$:
+  \[%
+    -\log \frac{1}{N} - 1 + \lambda = 0 \implies \lambda = 1 + \log N
+  .\]%
+  Finally, we can compute the entropy at this point:
+  \[%
+    H = -\sum_{i=1}^N \frac{1}{N} \log \frac{1}{N} = -N \cdot \frac{1}{N} \cdot (-\log N) = \log N
+  .\qedhere\]%
+\end{solution}
+
+\begin{problem}[2 (It is a maximum.)]
+  A stationary point could be a maximum, a minimum, or a saddle, and checking that $H$ is smaller at one other distribution is not enough to decide. Show that the stationary point of part (1) is the global maximum of $H$ over all distributions, and that it is the unique maximum.
+
+  \emph{Hint:} compute the Hessian matrix $\pdv{H}/{p_i,p_j}$ and show that $H$ is strictly concave. You may then use the following theorem without proof: \emph{for a concave function on a convex set (here, the set of probability distributions), a stationary point under linear constraints is a global maximum; if the function is strictly concave, this maximum is unique.}
+\end{problem}
+
+\begin{solution}
+  We have $\pdv{H}/{p_i} = -\log p_i - 1$, which depends only on $p_i$, so for $p_i > 0$ the Hessian is diagonal with $\pdv{H}/{p_i,p_j} = -\delta_{ij}/p_i$. Every diagonal entry is negative, so the Hessian is negative definite and $H$ is strictly concave on the convex set of distributions with all $p_i > 0$. By the theorem, the stationary point $p_i = 1/N$ from part (1) is the unique global maximum there, with $H = \log N$. For distributions with some $p_i = 0$, $H$ equals the entropy of a distribution on at most $N - 1$ outcomes, which is at most $\log(N-1) < \log N$. Hence $p_i = 1/N$ is the unique global maximum over all distributions.
+\end{solution}

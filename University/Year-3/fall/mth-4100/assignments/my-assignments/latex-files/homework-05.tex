@@ -1,0 +1,158 @@
+\createtitlepage{Homework 5}{November 4, 2026}
+
+\begin{problem}[7.9]
+  Let $h_n$ equal the number of different ways in which the squares of a 1-by-$n$ chessboard can be colored, using the colors red, white, and blue so that no two squares that are colored red are adjacent. Find and verify a recurrence relation that $h_n$ satisfies. Then find a formula for $h_n$.
+\end{problem}
+
+\begin{solution}
+  To find a recurrence relation for $h_n$, we can consider the coloring of the first square of the chessboard. For the second square, we have two cases to look at.
+
+  If the first square is colored red, then the second square cannot be red. Therefore, we have two choices for the second square: white or blue. This gives us $2h_{n-1}$ ways to color the remaining $n-1$ squares.
+
+  If the first square is colored white or blue, then the second square can be any of the three colors. This gives us $3h_{n-1}$ ways to color the remaining $n-2$ squares. Therefore, we can write the recurrence relation as:
+  \[%
+    h_n = 2h_{n-1} + 2h_{n+1}
+  .\qedhere\]%
+\end{solution}
+
+\begin{problem}[7.10]
+  Suppose that, in his problem, Fibonacci had placed two pairs of rabbits in the enclosure at the beginning of a year. Find the number of pairs of rabbits in the enclosure after one year. More generally, find the number of pairs of rabbits in the enclosure after $n$ months.
+\end{problem}
+
+\begin{solution}
+  At the beginning of the year, we have 2 pairs of rabbits. After one month, each pair of rabbits produces a new pair, so we have 4 pairs of rabbits. After two months, each of the 4 pairs produces a new pair, so we have 8 pairs of rabbits. This pattern continues, and we can see that the number of pairs of rabbits after $n$ months is given by the formula:
+  \[%
+    h_n = 2^n
+  .\qedhere\]%
+\end{solution}
+
+\begin{problem}[7.11(i)]
+  The \emph{Lucas} numbers $\ell_0, \ell_1, \ell_2, \cdots \ell_n, \cdots$ are defined using the same recurrence relation defining the Fibonacci numbers, but with different initial conditions:
+  \[%
+    \ell_n = \ell_{n-1} + \ell_{n-2}, \quad (n \ge 2), \quad \ell_0 = 2 \aand \ell_1 = 1
+  .\]%
+  Prove that $\ell_n = f_{n-1} + f_{n+1}$ for $n \ge 2$.
+\end{problem}
+
+\begin{solution}
+  We use strong induction on $n \ge 2$. Since the inductive step needs two previous cases, we check two base cases.
+
+  For the base case, for $n = 2$, we have $\ell_2 = \ell_1 + \ell_0 = 1 + 2 = 3$, and $f_1 + f_3 = 1 + 2 = 3$. For $n = 3$, $\ell_3 = \ell_2 + \ell_1 = 3 + 1 = 4$, and $f_2 + f_4 = 1 + 3 = 4$.
+
+  For the inductive step, let $n \ge 4$ and assume $\ell_k = f_{k-1} + f_{k+1}$ for all $2 \le k < n$. Both $n-1$ and $n-2$ are at least $2$, so the hypothesis applies to each. Then
+  \begin{align*}
+    \ell_n &= \ell_{n-1} + \ell_{n-2} && \text{(Lucas recurrence, } n \ge 2) \\
+           &= (f_{n-2} + f_n) + (f_{n-3} + f_{n-1}) && \text{(inductive hypothesis)} \\
+           &= (f_{n-1} + f_{n-3}) + (f_n + f_{n-2}) && \text{(regrouping)} \\
+           &= \ldots
+  \end{align*}
+  Regrouping, we get
+  \begin{align*}
+    \ell_n &= (f_{n-2} + f_{n-3}) + (f_n + f_{n-1}) && \text{(regrouping)} \\
+           &= f_{n-1} + f_{n+1} && \text{(Fibonacci recurrence, valid since } n-1 \ge 2 \text{ and } n+1 \ge 2).
+  \end{align*}
+  This completes the induction, so $\ell_n = f_{n-1} + f_{n+1}$ for all $n \ge 2$.
+\end{solution}
+
+\begin{problem}[8.1]
+  Let $2n$ (equally spaced) points on a circle be chosen. Show that the number of ways to join these points in pairs, so that the resulting $n$ line segments do not intersect, equals the $n$th Catalan number $C_n$.
+\end{problem}
+
+\begin{solution}
+  Let $n \ge 1$ and consider a valid pairing. Point $1$ is joined to some point $j$. The chord $\{1, j\}$ splits the remaining $2n-2$ points into two groups: $A = \{2, \dots, j-1\}$, with $j-2$ points and $B = \{j+1, \dots, 2n\}$, with $2n-j$ points. A chord with one endpoint in $A$ and one in $B$ would have endpoints alternating with $1$ and $j$, so it would cross $\{1,j\}$. Hence the points of $A$ are paired among themselves, and likewise those of $B$. This forces $|A|$ to be even, so $j - 2 = 2k$ for some $k$ with $0 \le k \le n-1$, that is, $j = 2k+2$. Then $|A| = 2k$ and $|B| = 2(n-1-k)$. The chords inside $A$ must be non-crossing among themselves, and the points of $A$ are $2k$ points in order around the circle, so there are $a_k$ ways to choose this pairing. Similarly there are $a_{n-1-k}$ ways for $B$. Given non-crossing pairings of $A$ and of $B$, the combined set of chords is non-crossing. Since $j$ is determined by $k$, the choice of $k$ and the two sub-pairings determine the whole pairing uniquely, and every pairing arises this way exactly once. Summing over $k$,
+  \[%
+    a_n = \sum_{k=0}^{n-1} a_k\,a_{n-1-k} = C_n, \qquad n \ge 1
+  ,\]%
+  with $a_0 = 1$.
+\end{solution}
+
+\begin{problem}[8.2]
+  Prove that the number of 2-by-$n$ arrays
+  \[%
+    \begin{bmatrix}
+      x_{11} & x_{12} & \cdots & x_{1n} \\
+      x_{21} & x_{22} & \cdots & x_{2n}
+    \end{bmatrix}
+  ,\]%
+  that can be made from the numbers $1, 2, \cdots, 2n$ such that
+  \begin{gather*}
+    x_{11} < x_{12} < \cdots < x_{1n}, \\
+    x_{21} < x_{22} < \cdots < x_{2n}, \\
+    x_{11} < x_{21}, \quad x_{12} < x_{22}, \quad \cdots, \quad x_{1n} < x_{2n}
+  ,\end{gather*}
+  equals the $n$th Catalan number $C_n$.
+\end{problem}
+
+\begin{solution}
+  Given a valid array, define $s=(s_1,\dots,s_{2n})$ by
+  \[%
+    s_m = \begin{cases}
+      U & \text{if}~m~\text{is in row 1}, \\
+      D & \text{if}~m\text{~is in row 2}
+    \end{cases}
+  .\]%
+  Each row has $n$ entries, so $s$ has $n$ $U$'s and $n$ $D$'s. The rows are increasing, so the array is recovered from $s$. Row 1 lists the positions of the $U$'s in increasing order, and row 2 lists the positions of the $D$'s in increasing order. Hence the map is injective. Conversely, any sequence with $n$ $U$'s and $n$ $D$'s defines a pair of increasing rows. It remains to see which sequences also satisfy $x_{1k}<x_{2k}$ for all $k$. The columns satisfy $x_{1k}<x_{2k}$ for all $k$ if and only if every prefix $s_1\cdots s_m$ has at least as many $U$'s as $D$'s.
+
+  Fix $m$ and suppose the prefix contains $j$ $D$'s. Then $x_{21},\dots,x_{2j}\le m$, so $x_{1k}<x_{2k}\le m$ for $k\le j$. Thus $x_{11},\dots,x_{1j}$ all lie in the prefix, so it has at least $j$ $U$'s.
+
+  Conversely, fix $k$ and let $m=x_{2k}$. The prefix $s_1\cdots s_m$ contains exactly $k$ $D$'s, so by hypothesis at least $k$ $U$'s. Hence $x_{1k}\le m$, and $x_{1k}\ne m$ because $m$ is in row 2. So $x_{1k}<x_{2k}$.
+
+  So the arrays in question correspond bijectively to sequences of $n$ $U$'s and $n$ $D$'s in which no prefix has more $D$'s than $U$'s. Call these *good*, and call the others *bad*. There are $\binom{2n}{n}$ sequences in total. Let $s$ be bad. Let $m$ be the first index where the prefix has one more $D$ than $U$ (the count of $D$ minus $U$ steps by $\pm1$, so it must first hit $+1$). Swap $U\leftrightarrow D$ in $s_1\cdots s_m$ and leave the rest alone. The prefix had $D-U=1$, so after swapping it has $U-D=1$. Since the whole sequence had $n$ of each letter, the new sequence has $n+1$ $U$'s and $n-1$ $D$'s. This map is a bijection from bad sequences onto all sequences with $n+1$ $U$'s and $n-1$ $D$'s. For the inverse, take any such sequence. Its $U-D$ count goes from $0$ to $2$ in steps of $\pm1$, so there is a first index $m$ where $U-D=1$. Swapping the letters in $s_1\cdots s_m$ gives a bad sequence whose first bad index is $m$, and the two maps undo each other. Therefore
+  \[%
+    \#\text{bad} = \binom{2n}{n + 1} = \binom{2n}{n - 1}
+  .\]%
+
+  Thus, we have
+  \[%
+    \#\text{good}=\binom{2n}{n}-\binom{2n}{n-1}=\binom{2n}{n}\left(1-\frac{n}{n+1}\right)=\frac{1}{n+1}\binom{2n}{n}=C_n
+  ,\]%
+  using $\binom{2n}{n-1}=\frac{n}{n+1}\binom{2n}{n}$.
+\end{solution}
+
+\begin{problem}[8.4]
+  Determine the triangularization of a convex polygonal region corresponding to the following multiplication schemes:
+  \begin{align}
+    &(a_1 \times (((a_2 x a_3) \times (a_4 \times a_5)) \times a_6)) \\
+    &(((a_1 \times a_2) \times (a_3 \times (a_4 \times a_5))) \times ((a_6 \times a_7) \times a_8))
+  .\end{align}
+\end{problem}
+
+\begin{solution}
+  A product of $m$ factors $a_1,\dots,a_m$ corresponds to a convex $(m+1)$-gon with vertices $v_1,\dots,v_{m+1}$ in cyclic order. Label the side $v_iv_{i+1}$ by $a_i$ for $1 \le i \le m$. The remaining side $v_1v_{m+1}$ is the \emph{root}, representing the whole product. A sub-product $a_i a_{i+1}\cdots a_j$ is represented by the segment $v_iv_{j+1}$. This segment is a side of the polygon if $i=j$ and a diagonal if $i<j$ (the root when $i=1$, $j=m$).
+
+  A single multiplication $X \times Y$, where $X = a_i\cdots a_k$ and $Y = a_{k+1}\cdots a_j$, corresponds to the triangle $v_i\,v_{k+1}\,v_{j+1}$. Its three sides are the segments representing $X$, $Y$ and $X\times Y$. A product of $m$ factors involves $m-1$ multiplications, so we obtain $m-1$ triangles. These triangles tile the $(m+1)$-gon, because each multiplication splits the segment of its result into the two segments of its factors. Hence they form a triangulation using $(m+1)-3 = m-2$ diagonals.
+  \[%
+    a_1 \times \bigl(((a_2 \times a_3) \times (a_4 \times a_5)) \times a_6\bigr)
+  .\]%
+  Here $m=6$, so the polygon is the heptagon $v_1v_2\cdots v_7$ with root $v_1v_7$. Listing the multiplications from the outermost inward:
+  \begin{align*}
+    a_1 \times (a_2\cdots a_6) &\;\longrightarrow\; \triangle v_1v_2v_7, \\
+    (a_2\cdots a_5) \times a_6 &\;\longrightarrow\; \triangle v_2v_6v_7, \\
+    (a_2a_3) \times (a_4a_5) &\;\longrightarrow\; \triangle v_2v_4v_6, \\
+    a_2 \times a_3 &\;\longrightarrow\; \triangle v_2v_3v_4, \\
+    a_4 \times a_5 &\;\longrightarrow\; \triangle v_4v_5v_6
+  .\end{align*}
+  The corresponding triangulation of the heptagon is given by the diagonals
+  \[%
+    v_2v_7,\quad v_2v_6,\quad v_2v_4,\quad v_4v_6 
+  .\]%
+  This is $5$ triangles and $4 = 7-3$ diagonals, as expected.
+  \[%
+    \bigl((a_1 \times a_2) \times (a_3 \times (a_4 \times a_5))\bigr) \times \bigl((a_6 \times a_7) \times a_8\bigr)
+  .\]%
+  Here $m=8$, so the polygon is the nonagon $v_1v_2\cdots v_9$ with root $v_1v_9$. Listing the multiplications from the outermost inward:
+  \begin{align*}
+    (a_1\cdots a_5) \times (a_6a_7a_8) &\;\longrightarrow\; \triangle v_1v_6v_9, \\
+    (a_1a_2) \times (a_3a_4a_5) &\;\longrightarrow\; \triangle v_1v_3v_6, \\
+    a_1 \times a_2 &\;\longrightarrow\; \triangle v_1v_2v_3, \\
+    a_3 \times (a_4a_5) &\;\longrightarrow\; \triangle v_3v_4v_6, \\
+    a_4 \times a_5 &\;\longrightarrow\; \triangle v_4v_5v_6, \\
+    (a_6a_7) \times a_8 &\;\longrightarrow\; \triangle v_6v_8v_9, \\
+    a_6 \times a_7 &\;\longrightarrow\; \triangle v_6v_7v_8
+  .\end{align*}
+  The corresponding triangulation of the nonagon is given by the diagonals
+  \[%
+    v_1v_6,\quad v_6v_9,\quad v_1v_3,\quad v_3v_6,\quad v_4v_6,\quad v_6v_8 
+  .\]%
+  This is $7$ triangles and $6 = 9-3$ diagonals, as expected.
+\end{solution}
